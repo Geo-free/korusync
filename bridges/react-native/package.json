@@ -1,0 +1,12 @@
+{
+  "name": "@geo-free/korusync-react-native",
+  "version": "0.1.0-alpha01",
+  "description": "Android React Native bridge for KoruSync",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "react-native": "index.js",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Geo-free/korusync",
+  "files": ["index.js", "index.d.ts", "android/src", "android/build.gradle", "README.md"],
+  "peerDependencies": {"react-native": "^0.89.0"}
+}

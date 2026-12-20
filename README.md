@@ -2,6 +2,8 @@
 
 KoruSync is a local-first read cache for Android. It stores server records in Room, serves reads from local storage, and asks the server only for changes after a saved cursor. Updates, deletions, and cursor advancement are committed in one database transaction per page. When a cursor expires, it stages a full feed before replacing visible records.
 
+Android-only Flutter and React Native bridges live in `bridges/flutter/korusync_flutter` and `bridges/react-native`. They call this same Android cache; they do not add iOS support. See [framework bridges](docs/framework-bridges.md) for setup and examples.
+
 **What the app supplies:** an account ID, a collection name, and a `DeltaTransport` adapter for its backend. An SDK cannot infer arbitrary API response shapes or server changes without this contract. Once configured, apps do not need to write their own persistence, cursor, or cache refresh code for those collections.
 
 ## Use it

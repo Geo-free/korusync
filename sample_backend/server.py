@@ -61,7 +61,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             collection = unquote(url.path[len("/delta/"):])
             query = parse_qs(url.query)
-            account = query["account"][0]
+            # Demo-only identity: bearer value is the account ID. Real servers must validate tokens.
+            authorization = self.headers.get("Authorization", "")
+            account = authorization.removeprefix("Bearer ") if authorization.startswith("Bearer ") else query["account"][0]
             cursor = int(query.get("cursor", ["0"])[0])
             if cursor < 0 or not collection or not account:
                 raise ValueError("Invalid scope or cursor")

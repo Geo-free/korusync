@@ -1,6 +1,6 @@
 # Delta feed contract
 
-The sample implements `GET /delta/{collection}?account=demo-user&cursor=0`. The `account` query parameter is for the unauthenticated demo only. A production server must get account identity from authentication.
+The sample implements `GET /delta/{collection}?account=demo-user&cursor=0`. It also accepts `Authorization: Bearer demo-user` as a demo-only way to select an account for the framework bridges. Neither mechanism authenticates users. A production server must validate the bearer token and derive account identity from it.
 
 Example response:
 

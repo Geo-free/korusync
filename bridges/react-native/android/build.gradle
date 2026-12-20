@@ -1,0 +1,30 @@
+buildscript {
+    ext.kotlin_version = '2.2.21'
+    repositories { google(); mavenCentral(); mavenLocal() }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+android {
+    namespace 'io.github.geofree.korusync.reactnative'
+    compileSdkVersion rootProject.ext.has('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 36
+    defaultConfig { minSdkVersion 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+repositories { google(); mavenCentral(); mavenLocal() }
+
+dependencies {
+    implementation 'com.facebook.react:react-android'
+    implementation 'io.github.geo-free:korusync-android:0.1.0-alpha01'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+}
